@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>💌 For Marian — From Kanata</title>
+<style>
+:root{--bg:#fff6f9;--accent:#ff6fa3;--muted:#6b6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, 'Helvetica Neue', Arial, sans-serif;background:linear-gradient(180deg,var(--bg),#fff);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:28px;color:#222}
+.stage-wrap{width:920px;max-width:96%;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.08);background:linear-gradient(180deg,#fff,#fffaf6)}
+header{padding:18px 22px;background:linear-gradient(90deg,#fff6fb,#fff1f6);display:flex;gap:14px;align-items:center}
+.logo{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#fff,#ffeef6);display:flex;align-items:center;justify-content:center;font-size:28px}
+h1{margin:0;font-size:20px;color:var(--accent)}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.inner{display:flex;gap:20px;padding:22px}
+.left{width:320px;background:linear-gradient(180deg,#fff,#fff8fb);border-radius:12px;padding:18px;border:1px solid rgba(0,0,0,0.04)}
+label{display:block;font-size:13px;color:#444;margin-bottom:8px}
+.hint-box{background:linear-gradient(90deg,#fff6fb,#fff1f6);padding:10px;border-radius:10px;border:1px solid rgba(255,111,163,0.08);font-size:13px;color:#333}
+.hint-line{margin:8px 0;padding:10px;border-radius:8px;background:linear-gradient(180deg,#fff,#fff4fb);border:1px dashed rgba(255,111,163,0.06)}
+.pin{display:flex;gap:8px;margin-top:10px}
+.pin input{width:54px;height:52px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font-size:20px;text-align:center;background:transparent}
+.text-in{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.06);font-size:15px;margin-top:10px}
+.controls{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;padding:10px 12px;border-radius:999px;border:0;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid rgba(255,111,163,0.12)}
+.tiny{font-size:12px;color:var(--muted);margin-top:12px}
+.right{flex:1;min-height:480px;padding:6px;position:relative}
+.card{background:linear-gradient(180deg,#fff,#fffaf8);border-radius:12px;padding:22px;min-height:460px;border:1px solid rgba(0,0,0,0.04);overflow:hidden;position:relative}
+.title{font-size:18px;color:var(--accent);margin-bottom:10px}
+.message{color:#222;line-height:1.7;white-space:pre-wrap;font-size:15px;margin-top:10px}
+.final-message{margin-top:20px;font-size:18px;color:#ff5a7f;font-weight:600;text-align:center;}
+.hearts-layer{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;font-size:18px;opacity:0.12;transform:translateY(0)}
+.fade-in{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:0.2}50%{opacity:0.28}100%{transform:translateY(-180px) scale(1.1);opacity:0}}
+@media (max-width:860px){.inner{flex-direction:column}.left{width:100%}}
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+<header>
+<div class="logo">💘</div>
+<div>
+<h1>💌 Message for Marian — From Kanata</h1>
+<div class="sub">Follow the hints, enter the password, and each secret letter will appear. One-way only.</div>
+</div>
+</header>
+
+<div class="inner">
+<div class="left" id="left-panel">
+<div id="steps"></div>
+</div>
+
+<div class="right">
+<div class="card">
+<div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+</div>
+</div>
+</div>
+
+<script>
+const stepsData=[
+{password:'0307',type:'pin',hint:'KANATA’s birthday is... (4 digits)',message:`<div class="title">0307 — One year with you</div><div class="message fade-in">My dearest Marian,\n\nOne year with you feels like a secret song I want to play on repeat. We have had days that shimmer with joy and nights that taught us how to forgive; every moment has etched you deeper into my heart.\n\nThank you for your patience with my flaws and for the fierce way you love when life is messy. You make the ordinary feel sacred — every sleepy message, every quiet laugh, every small mercy.\n\nTonight, on our first anniversary, I want you to know how grateful I am. For staying, for fighting for us, and for choosing this imperfect, beautiful life together. I love you more than words in a single letter can hold.\n\nAlways yours,\nKanata</div>`},
+{password:'1024',type:'pin',hint:'The day we first met... (4 digits)',message:`<div class="title">1024 — When our story began</div><div class="message fade-in">Marian,\n\nI still remember the first time I saw you — like the lights softened and everything became a little clearer. You stepped into my life and rearranged the colors; suddenly mornings felt like something to look forward to.\n\nEvery little moment with you since then has been a treasure, a secret I hold close even when miles stretch between us. Thank you for choosing me, for trusting, for laughing, and for just being you.\n\nLove always,\nKanata</div>`},
+{password:'green',type:'text',hint:'KANATA’s favorite color... (word)',message:`<div class="title">GREEN — For the nights we bridge the miles</div><div class="message fade-in">My love,\n\nEvery little thing about you haunts me in the best way — your laugh, the curve of your hips, the way you move. Even miles apart, I imagine touching you, teasing you, and feeling your warmth through every thought.\n\nTonight I’m craving you more than ever, dreaming of the moment we can be together. Thinking of you makes my heart race and my body ache for your closeness… I can’t wait to make up for all this distance.\n\nAlways wanting you,\nKanata</div>`},
+{password:'marian',type:'text',hint:'The name of the person I love... (enter the name)',message:`<div class="title">marian — Forever and always</div><div class="message fade-in">My forever,\n\nYour name burns on my lips and in my mind. I think about every inch of you, your soft skin, your secret smiles, your curves — and I ache to be with you, to touch, to taste, to make you mine tonight.\n\nI can’t stop imagining our nights together, whispering, teasing, and surrendering to every desire. Every thought of you drives me wild, and I long for the moment I can finally hold you close, feel you, and never let go.\n\nForever yours,\nKanata</div><div class="final-message">💖 End — I love you forever 💖</div>`}
+];
+
+const stepsContainer=document.getElementById('steps');
+
+function popHearts(count){
+  const layer=document.getElementById('hearts-layer');
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.className='heart';
+    el.textContent=i%2?'💗':'💞';
+    el.style.left=(10+Math.random()*80)+'%';
+    el.style.top=(80+Math.random()*20)+'%';
+    el.style.fontSize=(14+Math.random()*18)+'px';
+    el.style.opacity=0.18+Math.random()*0.12;
+    el.style.animation=`floatUp ${6+Math.random()*4}s linear forwards`;
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),12000);
+  }
+}
+
+function wirePin(container){
+  const inputs=Array.from(container.querySelectorAll('input'));
+  inputs.forEach((inp,idx)=>{
+    inp.addEventListener('input',()=>{
+      inp.value=inp.value.replace(/[^0-9]/g,'');
+      if(inp.value && idx<inputs.length-1) inputs[idx+1].focus();
+    });
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Backspace'&&!inp.value&&idx>0) inputs[idx-1].focus();
+    });
+  });
+}
+
+function createStep(stepIndex){
+  if(stepIndex>=stepsData.length) return;
+  const step=stepsData[stepIndex];
+  const div=document.createElement('div');
+  div.id='step-'+stepIndex;
+  div.innerHTML=`<div class="tiny">Step ${stepIndex+1} hint</div><div class="hint-box"><div class="hint-line">${step.hint}</div></div>`;
+  if(step.type==='pin'){
+    div.innerHTML+=`<label>Password (4 digits)</label><div class="pin" id="pin-${stepIndex}"><input maxlength="1"/><input maxlength="1"/><input maxlength="1"/><input maxlength="1"/></div>`;
+  } else {
+    div.innerHTML+=`<label>Password</label><input type="text" class="text-in" id="pin-${stepIndex}" />`;
+  }
+  div.innerHTML+=`<div class="controls"><button class="btn" id="enter-${stepIndex}">Unlock</button><button class="btn alt" id="clear-${stepIndex}">Clear</button></div><div id="msg-container-${stepIndex}"></div>`;
+  stepsContainer.appendChild(div);
+  if(step.type==='pin') wirePin(document.getElementById('pin-'+stepIndex));
+
+  document.getElementById('enter-'+stepIndex).addEventListener('click',()=>{
+    let val;
+    if(step.type==='pin') val=Array.from(document.querySelectorAll('#pin-'+stepIndex+' input')).map(i=>i.value||'').join('');
+    else val=document.getElementById('pin-'+stepIndex).value.trim();
+    if(val.toLowerCase()===step.password.toLowerCase()){
+      document.getElementById('msg-container-'+stepIndex).innerHTML=step.message;
+      popHearts(12);
+      createStep(stepIndex+1);
+      document.getElementById('enter-'+stepIndex).disabled=true;
+      document.getElementById('clear-'+stepIndex).disabled=true;
+    } else {
+      alert('Incorrect password. Try again.');
+    }
+  });
+
+  document.getElementById('clear-'+stepIndex).addEventListener('click',()=>{
+    if(step.type==='pin'){
+      Array.from(document.querySelectorAll('#pin-'+stepIndex+' input')).forEach(i=>i.value='');
+      document.querySelector('#pin-'+stepIndex+' input').focus();
+    } else document.getElementById('pin-'+stepIndex).value='';
+  });
+}
+
+createStep(0);
+</script>
+</body>
+</html>
+
